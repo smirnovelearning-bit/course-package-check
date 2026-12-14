@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tincan>
+  <activities>
+    <activity id="tea-course" type="http://adlnet.gov/expapi/activities/course">
+      <name>Как заваривать чай: три правила</name>
+      <description lang="ru-RU">Демо-курс для проверки пакетов: три правила заваривания чая и один вопрос.</description>
+      <launch lang="ru-RU">Index.html</launch>
+    </activity>
+  </activities>
+</tincan>

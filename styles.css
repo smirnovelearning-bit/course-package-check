@@ -1,0 +1,681 @@
+:root {
+  --text: #172d40;
+  --muted: #506474;
+  --line: #d9e2df;
+  --canvas: #f7f5ef;
+  --bg: #ffffff;
+  --bg-soft: #f1f7f5;
+  --accent: #086c63;
+  --accent-hover: #07554e;
+  --accent-line: #88aaa3;
+  --accent-soft: #e0f0eb;
+  --shadow: 0 12px 32px rgb(23 45 64 / 6%);
+
+  --ok: #216346;
+  --ok-bg: #e4f2e7;
+  --warn: #78500b;
+  --warn-bg: #fff1d2;
+  --fail: #a63538;
+  --fail-bg: #fae9e7;
+  --skip: #536674;
+  --skip-bg: #edf2f4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.page {
+  max-width: 1056px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px) 64px;
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 780;
+  letter-spacing: -0.045em;
+}
+
+.wordmark__mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  margin-right: 10px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 21px;
+  letter-spacing: 0;
+}
+
+.wordmark__accent {
+  color: var(--accent);
+}
+
+.masthead__formats {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 56px);
+  padding: clamp(32px, 5vw, 58px) 0 32px;
+}
+
+h1 {
+  max-width: 17ch;
+  margin: 0 0 14px;
+  font-size: clamp(32px, 5.2vw, 54px);
+  font-weight: 780;
+  line-height: 1.07;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: clamp(21px, 3vw, 26px);
+  line-height: 1.25;
+}
+
+h3 {
+  margin: 28px 0 12px;
+  font-size: 18px;
+}
+
+.lead {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+.illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Сообщения */
+
+.notice {
+  margin: 20px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+
+.notice--error {
+  border-color: var(--fail);
+  background: var(--fail-bg);
+  color: var(--fail);
+}
+
+/* Загрузка */
+
+.upload,
+.result {
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+#file-protocol-note,
+#startup-error,
+noscript .notice {
+  margin: 0 0 12px;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 22px 14px;
+  border: 1px dashed var(--accent-line);
+  border-radius: 14px;
+  background: var(--bg-soft);
+  text-align: center;
+  cursor: pointer;
+}
+
+.dropzone--over,
+.dropzone:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.dropzone:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.dropzone__icon {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.dropzone__hint {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.upload__privacy {
+  text-align: center;
+}
+
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.dropzone:hover .button,
+.dropzone--over .button {
+  background: var(--accent-hover);
+}
+
+/* Примеры под полем загрузки: свернуты в одну строку-ссылку */
+
+.examples {
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.examples__toggle {
+  display: inline-block;
+  list-style: none;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+.examples__toggle::-webkit-details-marker {
+  display: none;
+}
+
+/* Свой значок вместо стандартного треугольника: он не подчеркивается вместе с текстом. */
+.examples__toggle::after {
+  content: " ▾";
+  display: inline-block;
+  margin-left: 4px;
+  text-decoration: none;
+}
+
+.examples[open] .examples__toggle::after {
+  content: " ▴";
+}
+
+.examples__toggle:hover {
+  text-decoration-style: solid;
+}
+
+.examples__toggle:focus-visible,
+.faq summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.examples__list {
+  margin: 10px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  list-style: none;
+}
+
+.examples__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.examples__item + .examples__item {
+  margin-top: 10px;
+}
+
+.examples__item .button-secondary {
+  min-width: min(250px, 100%);
+}
+
+.examples__note {
+  color: var(--muted);
+}
+
+.button-secondary {
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid var(--accent-line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--accent);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button-secondary:hover {
+  background: var(--bg-soft);
+}
+
+.button-secondary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.button-secondary:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* xAPI встречается реже: кнопка есть, но спокойнее основных. */
+.button-secondary--quiet {
+  border-color: var(--line);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Вердикт */
+
+.result {
+  margin-top: 22px;
+  scroll-margin-top: 16px;
+}
+
+/* Фокус на заголовке сообщает о новом результате; рамка нужна на кнопках. */
+#result-title:focus {
+  outline: none;
+}
+
+.verdict {
+  padding: 20px;
+  border-left: 6px solid var(--skip);
+  border-radius: 12px;
+  background: var(--skip-bg);
+}
+
+.verdict--ok {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.verdict--warn {
+  border-color: var(--warn);
+  background: var(--warn-bg);
+}
+
+.verdict--fail {
+  border-color: var(--fail);
+  background: var(--fail-bg);
+}
+
+.verdict__text {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.verdict__counts {
+  margin: 6px 0 0;
+}
+
+.verdict__coverage {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgb(0 0 0 / 12%);
+  font-size: 14px;
+}
+
+/* Скачивание отчета: сразу под вердиктом */
+
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 16px;
+}
+
+.downloads [data-download="html"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.downloads [data-download="html"]:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.downloads__note {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Сведения о пакете: стоят перед вердиктом */
+
+.result__summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(34%, 280px);
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.package__label {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.package__name {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  font-size: 18px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.package__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 20px;
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+
+.package__facts dt {
+  color: var(--muted);
+}
+
+.package__facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Проверки */
+
+.checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: 12px;
+}
+
+.check + .check {
+  margin-top: 10px;
+}
+
+.check--passed {
+  border-left-color: var(--ok);
+}
+
+.check--failed.check--error {
+  border-left-color: var(--fail);
+}
+
+.check--failed.check--warning {
+  border-left-color: var(--warn);
+}
+
+.check--skipped,
+.check--na {
+  border-left-color: var(--skip);
+  background: var(--bg-soft);
+}
+
+.check__head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.check__number {
+  color: var(--muted);
+}
+
+.check__title {
+  flex: 1;
+  font-weight: 600;
+}
+
+.check__note,
+.check__text {
+  margin: 10px 0 0;
+}
+
+.check__note {
+  color: var(--muted);
+}
+
+.badge {
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge--ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.badge--warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.badge--fail {
+  background: var(--fail-bg);
+  color: var(--fail);
+}
+
+.badge--skip {
+  background: var(--skip-bg);
+  color: var(--skip);
+}
+
+.findings {
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+
+.findings__item + .findings__item {
+  margin-top: 6px;
+}
+
+.findings__message {
+  overflow-wrap: anywhere;
+}
+
+.findings__path {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font: 13px/1.4 ui-monospace, Consolas, "Courier New", monospace;
+  overflow-wrap: anywhere;
+}
+
+.findings__more {
+  color: var(--muted);
+  list-style: none;
+}
+
+.faq {
+  margin-bottom: 16px;
+  padding: 14px clamp(16px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.faq summary {
+  list-style: none;
+  color: var(--accent-hover);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Тот же значок, что у строки с примерами. */
+.faq summary::after {
+  content: " ▾";
+  display: inline-block;
+  margin-left: 4px;
+}
+
+.faq[open] summary::after {
+  content: " ▴";
+}
+
+.faq p {
+  max-width: 75ch;
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .result:not([hidden]) .verdict {
+    animation: reveal-result 420ms ease-out both;
+  }
+
+  .check--waiting {
+    opacity: 0;
+  }
+
+  .check--revealing {
+    animation: reveal-result 320ms ease-out;
+  }
+
+  @keyframes reveal-result {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (max-width: 680px) {
+  .intro,
+  .result__summary {
+    grid-template-columns: 1fr;
+  }
+
+  .illustration {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .masthead {
+    padding: 14px 0;
+  }
+
+  .masthead__formats {
+    font-size: 12px;
+  }
+
+  .examples__item .button-secondary,
+  .downloads .button-secondary {
+    width: 100%;
+  }
+
+  .check__head {
+    flex-wrap: wrap;
+  }
+
+  .package__facts {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .package__facts dd {
+    margin-bottom: 6px;
+  }
+}

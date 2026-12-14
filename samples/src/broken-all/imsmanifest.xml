@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="DEMO_TEA_COURSE_2004" version="1.0"
+          xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
+          xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
+          xmlns:adlseq="http://www.adlnet.org/xsd/adlseq_v1p3"
+          xmlns:adlnav="http://www.adlnet.org/xsd/adlnav_v1p1"
+          xmlns:imsss="http://www.imsglobal.org/xsd/imsss"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.imsglobal.org/xsd/imscp_v1p1 http://www.imsglobal.org/xsd/imscp_v1p1.xsd
+                              http://www.adlnet.org/xsd/adlcp_v1p3 http://www.adlnet.org/xsd/adlcp_v1p3.xsd
+                              http://www.adlnet.org/xsd/adlseq_v1p3 http://www.adlnet.org/xsd/adlseq_v1p3.xsd
+                              http://www.adlnet.org/xsd/adlnav_v1p1 http://www.adlnet.org/xsd/adlnav_v1p1.xsd
+                              http://www.imsglobal.org/xsd/imsss http://www.imsglobal.org/xsd/imsss_v1p0.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>2004 4th Edition</schemaversion>
+  </metadata>
+  <organizations default="DEMO_TEA_ORG">
+    <organization identifier="DEMO_TEA_ORG_V2">
+      <title>Как заваривать чай: три правила</title>
+      <item identifier="DEMO_TEA" identifierref="DEMO_TEA">
+        <title>Как заваривать чай: три правила</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="DEMO_TEA" type="webcontent" adlcp:scormType="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="css/style.css"/>
+      <file href="js/scorm-api.js"/>
+      <file href="js/course.js"/>
+      <file href="img/cover.svg"/>
+      <file href="img/step-2.png"/>
+      <file href="img/чайник заварочный.svg"/>
+      <file href="video/intro.mp4"/>
+    </resource>
+  </resources>
+</manifest>

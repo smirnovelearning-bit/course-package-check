@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как заваривать чай: три правила</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="course">
+    <img class="cover" src="img/cover.svg" alt="Чашка чая" width="160" height="160">
+    <p class="label">Демо-курс для проверки пакетов</p>
+    <h1>Как заваривать чай: три правила</h1>
+
+    <section>
+      <h2>1. Температура воды</h2>
+      <p>Черный чай заваривают почти кипятком: 90–95 градусов. Зеленому хватит 70–80 градусов, иначе он станет горьким.</p>
+    </section>
+
+    <section>
+      <h2>2. Время</h2>
+      <p>Зеленый чай настаивают 2–3 минуты, черный — 3–5 минут. Если передержать, вкус станет резким.</p>
+    </section>
+
+    <section>
+      <h2>3. Посуда</h2>
+      <p>Чайник перед завариванием прогревают горячей водой. Так температура не упадет в первые секунды.</p>
+    </section>
+
+    <section class="quiz">
+      <h2>Проверь себя</h2>
+      <p>Какой водой заваривают зеленый чай?</p>
+      <form id="quiz">
+        <label><input type="radio" name="answer" value="a"> Крутым кипятком, 100 градусов</label>
+        <label><input type="radio" name="answer" value="b"> Водой 70–80 градусов</label>
+        <label><input type="radio" name="answer" value="c"> Теплой водой, 40 градусов</label>
+        <button type="submit">Ответить и завершить курс</button>
+      </form>
+      <p id="result" class="result" hidden></p>
+      <p id="lms-note" class="note" hidden></p>
+    </section>
+  </main>
+
+  <script src="js/xapi-api.js"></script>
+  <script src="js/course.js"></script>
+</body>
+</html>

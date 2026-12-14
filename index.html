@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCORMZilla — проверка SCORM и xAPI перед загрузкой в LMS</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <p class="wordmark"><span class="wordmark__mark" aria-hidden="true">Z</span> SCORM<span class="wordmark__accent">Zilla</span></p>
+      <p class="masthead__formats">SCORM 1.2 · SCORM 2004 · xAPI</p>
+    </header>
+
+    <section class="intro" aria-labelledby="intro-title">
+      <div>
+        <h1 id="intro-title">Проверьте курс перед загрузкой в LMS</h1>
+        <p class="lead">Проверяем структуру ZIP-пакета электронного курса, манифест и ссылки на файлы. Загрузите архив курса (SCORM 1.2 · SCORM 2004 · xAPI), чтобы увидеть замечания и получить подсказки по исправлению.</p>
+      </div>
+      <img class="illustration" src="images/scormzilla-v4.png" width="768" height="574" alt="">
+    </section>
+
+    <!-- Подсказка на случай, если страницу открыли двойным щелчком: модули так не работают. -->
+    <p id="file-protocol-note" class="notice notice--error" hidden>
+      Страница открыта как файл, поэтому проверка не запустится. Откройте ее через локальный сервер: как это сделать, написано в README.md.
+    </p>
+    <!-- Подсказка на случай, если скрипт страницы не запустился: чаще всего браузер взял из кэша старую версию части файлов. -->
+    <p id="startup-error" class="notice notice--error" hidden>
+      Страница загрузилась не полностью, поэтому проверка не запустится. Обновите страницу без кэша: Ctrl+F5, на Mac — Cmd+Shift+R.
+    </p>
+    <noscript>
+      <p class="notice notice--error">Для проверки нужен JavaScript. Включите его в браузере и обновите страницу.</p>
+    </noscript>
+
+    <details class="faq">
+      <summary>Зачем проверять пакет, если он создан в авторинговом средстве?</summary>
+      <p>Если свежий экспорт из конструктора (Storyline, iSpring и т. п.) загружается и курс работает в вашей LMS, дополнительная проверка обычно не нужна. Она полезна, если пакет прислал подрядчик, его переупаковывали, правили или архив был создан с помощью нейросети. Курс может не загружаться, выдавать ошибки, не передавать статус в LMS. Отчет помогает выяснить, есть ли проблема в самом пакете и собран ли он по стандарту. Совместимость с конкретной LMS подтверждает пробная загрузка.</p>
+    </details>
+
+    <section class="upload" aria-labelledby="upload-title">
+      <h2 id="upload-title">Загрузите архив курса</h2>
+      <label id="dropzone" class="dropzone" for="file-input">
+        <span class="dropzone__icon" aria-hidden="true">↑</span>
+        <span class="button">Выберите файл</span>
+        <span class="dropzone__hint">или перетащите сюда ZIP-архив</span>
+        <input id="file-input" class="visually-hidden" type="file" accept=".zip,application/zip" aria-label="Выберите ZIP-архив курса" aria-describedby="upload-privacy">
+      </label>
+      <p id="upload-privacy" class="hint upload__privacy">Проверка идет в браузере. Архив остается на вашем устройстве.</p>
+
+      <!-- Примеры: архивы из samples/. Свернуты в одну строку, чтобы не стоять между полем загрузки и отчетом.
+           Исправный и «все ошибки сразу» — один и тот же курс SCORM 2004, отчеты можно сравнить. -->
+      <details class="examples">
+        <summary class="examples__toggle">Нет своего пакета? Посмотрите на примере</summary>
+        <ul class="examples__list">
+          <li class="examples__item">
+            <button type="button" class="button-secondary" data-sample="good-2004.zip">Пример: исправный пакет</button>
+            <span class="examples__note">учебный курс на SCORM 2004 без ошибок</span>
+          </li>
+          <li class="examples__item">
+            <button type="button" class="button-secondary" data-sample="broken-all.zip">Пример: пакет с ошибками</button>
+            <span class="examples__note">тот же курс, в который заложены типичные ошибки</span>
+          </li>
+          <li class="examples__item">
+            <button type="button" class="button-secondary button-secondary--quiet" data-sample="broken-xapi.zip">Пример: xAPI с ошибками</button>
+            <span class="examples__note">SCORM-пакет, вручную переделанный в xAPI</span>
+          </li>
+        </ul>
+      </details>
+    </section>
+
+    <p id="status" class="notice" role="status" aria-live="polite" hidden></p>
+
+    <section id="result" class="result" aria-labelledby="result-title" hidden>
+      <div class="result__summary">
+        <div>
+          <h2 id="result-title" tabindex="-1">Результат проверки</h2>
+          <p class="package__label">Проверен пакет</p>
+          <p id="package-name" class="package__name"></p>
+          <dl id="package-facts" class="package__facts"></dl>
+        </div>
+        <img class="illustration result__illustration" src="images/scormzilla-v4.png" width="768" height="574" alt="">
+      </div>
+
+      <div id="verdict" class="verdict">
+        <p id="verdict-text" class="verdict__text"></p>
+        <p id="verdict-counts" class="verdict__counts"></p>
+        <p id="coverage" class="verdict__coverage" hidden></p>
+      </div>
+
+      <!-- Отчет в файл: собирается из того же JSON, что на странице, дата — та же. -->
+      <div class="downloads">
+        <button type="button" class="button-secondary" data-download="html">Скачать отчет (HTML)</button>
+        <button type="button" class="button-secondary button-secondary--quiet" data-download="md">Скачать (Markdown)</button>
+        <p class="downloads__note">HTML откроется в любом браузере, его удобно переслать. Markdown — для задач, вики и репозиториев.</p>
+      </div>
+
+      <h3>Проверки</h3>
+      <ol id="checks" class="checks"></ol>
+
+      <p id="checked-at" class="hint"></p>
+    </section>
+
+  </main>
+
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('file-protocol-note').hidden = false;
+    }
+
+    // Страховка на случай, если app.js не запустился (например, браузер смешал свежие и закэшированные файлы).
+    // Без нее перетащенный архив браузер откроет или скачает сам. Обычный скрипт, не модуль: работает в любом случае.
+    for (const type of ['dragover', 'drop']) {
+      window.addEventListener(type, (event) => event.preventDefault());
+    }
+    // Модули выполняются до события load. Если к этому моменту страница не отметилась, говорим, что делать.
+    window.addEventListener('load', () => {
+      if (!window.techosmotrReady && location.protocol !== 'file:') {
+        document.getElementById('startup-error').hidden = false;
+      }
+    });
+  </script>
+  <script src="vendor/jszip.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Служебный мусор Windows и редакторов.
+# .DS_Store здесь не игнорируется: он нужен демо-пакету проверки 10 (samples/src/broken-all/).
+Thumbs.db
+desktop.ini
+*.log
